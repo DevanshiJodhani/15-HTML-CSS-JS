@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinking Notification Bell - Dark Theme</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f172a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #e2e8f0;
+        }
+
+        .notification-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            padding: 3rem;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .bell-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .bell-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .notification-bell {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            color: #64748b;
+            transition: all 0.3s ease;
+        }
+
+        .notification-bell.has-notification {
+            color: #f59e0b;
+            filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.5));
+        }
+
+        .notification-bell.blinking {
+            animation: bellBlink 2s ease-in-out infinite;
+        }
+
+        @keyframes bellBlink {
+            0%, 50% { 
+                opacity: 1; 
+                transform: scale(1);
+                filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.5));
+            }
+            25% { 
+                opacity: 0.3; 
+                transform: scale(0.95);
+                filter: drop-shadow(0 0 30px rgba(245, 158, 11, 0.8));
+            }
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border: 3px solid #1e293b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            animation: badgePulse 2s ease-in-out infinite;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .notification-badge.hidden {
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+        }
+
+        @keyframes badgePulse {
+            0%, 50% { 
+                transform: scale(1);
+                box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+            }
+            25% { 
+                transform: scale(1.1);
+                box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6);
+            }
+        }
+
+        .status-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .status-text.has-notification {
+            color: #f59e0b;
+            text-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+        }
+
+        .status-text.read {
+            color: #10b981;
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .demo-btn {
+            padding: 0.75rem 1.5rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid #3b82f6;
+            color: #60a5fa;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .demo-btn:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+        }
+
+        .demo-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Bell SVG styling */
+        .bell-svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        .instructions {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="notification-container">
+        <div class="bell-wrapper" id="bellWrapper">
+            <div class="notification-bell has-notification blinking" id="notificationBell">
+                <svg class="bell-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9.00005 21H15.0001M18.0001 8C18.0001 6.4087 17.3679 4.88258 16.2427 3.75736C15.1174 2.63214 13.5913 2 12.0001 2C10.4088 2 8.88267 2.63214 7.75745 3.75736C6.63223 4.88258 6.00009 6.4087 6.00009 8C6.00009 11.0902 5.22055 13.206 4.34966 14.6054C3.61513 15.7859 3.24786 16.3761 3.26133 16.5408C3.27652 16.7231 3.31511 16.7926 3.46178 16.9016C3.59448 17 4.19261 17 5.38887 17H18.6113C19.8076 17 20.4057 17 20.5384 16.9016C20.6851 16.7926 20.7237 16.7231 20.7389 16.5408C20.7523 16.3761 20.3851 15.7859 19.6505 14.6054C18.7796 13.206 18.0001 11.0902 18.0001 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="notification-badge" id="notificationBadge">3</div>
+        </div>
+        
+        <div class="status-text has-notification" id="statusText">
+            You have new notifications!
+        </div>
+        
+        <div class="instructions">
+            Click the bell to mark notifications as read and stop the blinking animation.
+        </div>
+        
+        <div class="demo-controls">
+            <button class="demo-btn" id="addNotification">Add Notification</button>
+            <button class="demo-btn" id="resetDemo">Reset Demo</button>
+        </div>
+    </div>
+
+    <script>
+        let notificationCount = 3;
+        let hasNotifications = true;
+
+        const bellWrapper = document.getElementById('bellWrapper');
+        const notificationBell = document.getElementById('notificationBell');
+        const notificationBadge = document.getElementById('notificationBadge');
+        const statusText = document.getElementById('statusText');
+        const addNotificationBtn = document.getElementById('addNotification');
+        const resetDemoBtn = document.getElementById('resetDemo');
+
+        // Mark notifications as read
+        bellWrapper.addEventListener('click', () => {
+            if (hasNotifications) {
+                markAsRead();
+            }
+        });
+
+        function markAsRead() {
+            hasNotifications = false;
+            notificationCount = 0;
+            
+            // Remove blinking and notification styling
+            notificationBell.classList.remove('blinking', 'has-notification');
+            notificationBadge.classList.add('hidden');
+            statusText.classList.remove('has-notification');
+            statusText.classList.add('read');
+            statusText.textContent = 'All notifications read!';
+            
+            // Add a subtle success animation
+            bellWrapper.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                bellWrapper.style.transform = '';
+            }, 200);
+        }
+
+        // Add notification for demo
+        addNotificationBtn.addEventListener('click', () => {
+            if (!hasNotifications) {
+                hasNotifications = true;
+                notificationCount = 1;
+                
+                notificationBell.classList.add('has-notification', 'blinking');
+                notificationBadge.classList.remove('hidden');
+                notificationBadge.textContent = notificationCount;
+                statusText.classList.remove('read');
+                statusText.classList.add('has-notification');
+                statusText.textContent = 'You have new notifications!';
+            } else {
+                notificationCount++;
+                notificationBadge.textContent = notificationCount;
+                statusText.textContent = `You have ${notificationCount} new notifications!`;
+            }
+        });
+
+        // Reset demo
+        resetDemoBtn.addEventListener('click', () => {
+            hasNotifications = true;
+            notificationCount = 3;
+            
+            notificationBell.classList.add('has-notification', 'blinking');
+            notificationBadge.classList.remove('hidden');
+            notificationBadge.textContent = notificationCount;
+            statusText.classList.remove('read');
+            statusText.classList.add('has-notification');
+            statusText.textContent = 'You have new notifications!';
+        });
+    </script>
+</body>
+</html>

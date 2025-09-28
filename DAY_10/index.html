@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dark Theme Image Carousel</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #000000;
+        font-family: 'Arial', sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .carousel-container {
+        max-width: 1000px;
+        width: 100%;
+        position: relative;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .carousel {
+        position: relative;
+        width: 100%;
+        height: 500px;
+        overflow: hidden;
+      }
+
+      .carousel-track {
+        display: flex;
+        width: 500%;
+        height: 100%;
+        transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .carousel-slide {
+        width: 20%;
+        height: 100%;
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .carousel-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .slide-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        color: white;
+        padding: 40px 30px 30px;
+        transform: translateY(100%);
+        transition: transform 0.4s ease;
+      }
+
+      .carousel-slide:hover .slide-overlay {
+        transform: translateY(0);
+      }
+
+      .slide-title {
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #4ecdc4;
+      }
+
+      .slide-description {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #dddddd;
+      }
+
+      /* Navigation Arrows */
+      .carousel-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .carousel-nav:hover {
+        background: rgba(78, 205, 196, 0.8);
+        transform: translateY(-50%) scale(1.1);
+        box-shadow: 0 10px 25px rgba(78, 205, 196, 0.3);
+      }
+
+      .carousel-nav.prev {
+        left: 20px;
+      }
+
+      .carousel-nav.next {
+        right: 20px;
+      }
+
+      /* Dots Indicator */
+      .carousel-dots {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+        z-index: 10;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .dot.active {
+        background: #4ecdc4;
+        transform: scale(1.2);
+        box-shadow: 0 0 15px rgba(78, 205, 196, 0.6);
+      }
+
+      .dot:hover {
+        background: rgba(255, 255, 255, 0.8);
+        transform: scale(1.1);
+      }
+
+      /* Progress Bar */
+      .progress-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 4px;
+        background: #4ecdc4;
+        transition: width 0.1s linear;
+        z-index: 10;
+        box-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+      }
+
+      /* Auto-play Control */
+      .play-pause {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .play-pause:hover {
+        background: rgba(255, 107, 107, 0.8);
+        transform: scale(1.1);
+        box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .carousel {
+          height: 400px;
+        }
+
+        .carousel-nav {
+          width: 40px;
+          height: 40px;
+          font-size: 1rem;
+        }
+
+        .carousel-nav.prev {
+          left: 10px;
+        }
+
+        .carousel-nav.next {
+          right: 10px;
+        }
+
+        .slide-overlay {
+          padding: 20px 15px 15px;
+        }
+
+        .slide-title {
+          font-size: 1.4rem;
+        }
+
+        .slide-description {
+          font-size: 0.9rem;
+        }
+
+        .play-pause {
+          width: 35px;
+          height: 35px;
+          top: 15px;
+          right: 15px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .carousel {
+          height: 300px;
+        }
+
+        .carousel-container {
+          border-radius: 15px;
+        }
+
+        body {
+          padding: 10px;
+        }
+      }
+
+      /* Touch indicators for mobile */
+      @media (max-width: 768px) {
+        .carousel-container::after {
+          content: 'Swipe to navigate';
+          position: absolute;
+          top: 10px;
+          left: 50%;
+          transform: translateX(-50%);
+          background: rgba(0, 0, 0, 0.7);
+          color: #cccccc;
+          padding: 5px 15px;
+          border-radius: 15px;
+          font-size: 0.8rem;
+          z-index: 10;
+          animation: fadeOut 3s ease-in-out 2s forwards;
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeOut {
+        to {
+          opacity: 0;
+          pointer-events: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="carousel-container">
+      <div class="carousel">
+        <div class="carousel-track">
+          <div class="carousel-slide">
+            <img
+              src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80"
+              alt="Mountain Landscape" />
+            <div class="slide-overlay">
+              <h3 class="slide-title">Mountain Vista</h3>
+              <p class="slide-description">
+                Breathtaking mountain landscapes that inspire adventure and
+                tranquility in nature's grandest amphitheater.
+              </p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <img
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80"
+              alt="Ocean Beach" />
+            <div class="slide-overlay">
+              <h3 class="slide-title">Ocean Paradise</h3>
+              <p class="slide-description">
+                Crystal clear waters and pristine beaches offer the perfect
+                escape from the everyday hustle and bustle.
+              </p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <img
+              src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80"
+              alt="Forest Trail" />
+            <div class="slide-overlay">
+              <h3 class="slide-title">Enchanted Forest</h3>
+              <p class="slide-description">
+                Dense woodlands filled with ancient trees and hidden paths
+                waiting to be explored by the adventurous soul.
+              </p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <img
+              src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80"
+              alt="City Skyline" />
+            <div class="slide-overlay">
+              <h3 class="slide-title">Urban Lights</h3>
+              <p class="slide-description">
+                Modern cityscapes that pulse with energy and showcase human
+                achievement in architecture and design.
+              </p>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <img
+              src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80"
+              alt="Desert Sunset" />
+            <div class="slide-overlay">
+              <h3 class="slide-title">Desert Dreams</h3>
+              <p class="slide-description">
+                Vast desert expanses where golden sunsets paint the sky in
+                brilliant hues of orange and purple majesty.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Controls -->
+      <button class="carousel-nav prev" onclick="changeSlide(-1)">‹</button>
+      <button class="carousel-nav next" onclick="changeSlide(1)">›</button>
+
+      <!-- Dots Indicator -->
+      <div class="carousel-dots">
+        <span class="dot active" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot" onclick="currentSlide(4)"></span>
+        <span class="dot" onclick="currentSlide(5)"></span>
+      </div>
+
+
+
+    <script>
+      let currentIndex = 0;
+      let isAutoplay = true;
+      let autoplayInterval;
+      const totalSlides = 5;
+      const autoplayDelay = 4000;
+
+      const track = document.querySelector('.carousel-track');
+      const dots = document.querySelectorAll('.dot');
+      const playPauseBtn = document.querySelector('.play-pause');
+      const progressBar = document.querySelector('.progress-bar');
+
+      // Initialize carousel
+      function initCarousel() {
+        updateCarousel();
+        startAutoplay();
+        updateProgressBar();
+      }
+
+      // Update carousel position and dots
+      function updateCarousel() {
+        const translateX = -currentIndex * 20;
+        track.style.transform = `translateX(${translateX}%)`;
+
+        dots.forEach((dot, index) => {
+          dot.classList.toggle('active', index === currentIndex);
+        });
+      }
+
+      // Change slide function
+      function changeSlide(direction) {
+        currentIndex += direction;
+
+        if (currentIndex >= totalSlides) {
+          currentIndex = 0;
+        } else if (currentIndex < 0) {
+          currentIndex = totalSlides - 1;
+        }
+
+        updateCarousel();
+        resetProgressBar();
+      }
+
+      // Go to specific slide
+      function currentSlide(index) {
+        currentIndex = index - 1;
+        updateCarousel();
+        resetProgressBar();
+      }
+
+      // Autoplay functionality
+      function startAutoplay() {
+        if (isAutoplay) {
+          autoplayInterval = setInterval(() => {
+            changeSlide(1);
+          }, autoplayDelay);
+        }
+      }
+
+      function stopAutoplay() {
+        clearInterval(autoplayInterval);
+      }
+
+
+      // Progress bar animation
+      function updateProgressBar() {
+        if (!isAutoplay) return;
+
+        progressBar.style.width = '0%';
+        progressBar.style.transition = `width ${autoplayDelay}ms linear`;
+
+        setTimeout(() => {
+          progressBar.style.width = '100%';
+        }, 50);
+      }
+
+      function resetProgressBar() {
+        if (!isAutoplay) return;
+
+        progressBar.style.transition = 'none';
+        progressBar.style.width = '0%';
+
+        setTimeout(() => {
+          updateProgressBar();
+        }, 50);
+      }
+
+      // Touch/Swipe functionality for mobile
+      let startX = 0;
+      let endX = 0;
+      let isDragging = false;
+
+      const carousel = document.querySelector('.carousel');
+
+      carousel.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        isDragging = true;
+        stopAutoplay();
+      });
+
+      carousel.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        endX = e.touches[0].clientX;
+      });
+
+      carousel.addEventListener('touchend', () => {
+        if (!isDragging) return;
+        isDragging = false;
+
+        const threshold = 50;
+        const diff = startX - endX;
+
+        if (Math.abs(diff) > threshold) {
+          if (diff > 0) {
+            changeSlide(1); // Swipe left - next slide
+          } else {
+            changeSlide(-1); // Swipe right - previous slide
+          }
+        }
+
+        if (isAutoplay) {
+          startAutoplay();
+        }
+      });
+
+      // Mouse drag functionality for desktop
+      carousel.addEventListener('mousedown', (e) => {
+        startX = e.clientX;
+        isDragging = true;
+        stopAutoplay();
+        carousel.style.cursor = 'grabbing';
+      });
+
+      carousel.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        endX = e.clientX;
+      });
+
+      carousel.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        carousel.style.cursor = 'grab';
+
+        const threshold = 50;
+        const diff = startX - endX;
+
+        if (Math.abs(diff) > threshold) {
+          if (diff > 0) {
+            changeSlide(1);
+          } else {
+            changeSlide(-1);
+          }
+        }
+
+        if (isAutoplay) {
+          startAutoplay();
+        }
+      });
+
+      carousel.addEventListener('mouseleave', () => {
+        if (isDragging) {
+          isDragging = false;
+          carousel.style.cursor = 'grab';
+          if (isAutoplay) {
+            startAutoplay();
+          }
+        }
+      });
+
+      // Pause autoplay on hover
+      carousel.addEventListener('mouseenter', stopAutoplay);
+      carousel.addEventListener('mouseleave', () => {
+        if (isAutoplay && !isDragging) {
+          startAutoplay();
+        }
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          changeSlide(-1);
+        } else if (e.key === 'ArrowRight') {
+          changeSlide(1);
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          toggleAutoplay();
+        }
+      });
+
+      // Initialize the carousel
+      initCarousel();
+    </script>
+  </body>
+</html>

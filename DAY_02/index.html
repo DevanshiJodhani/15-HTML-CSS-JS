@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glassmorphism Profile Cards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0c0c1e 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #0e4b99 100%);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 128, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(144, 0, 255, 0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .profile-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 
+                0 20px 40px rgba(0, 212, 255, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #00d4ff, #9000ff, #ff0080);
+            padding: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .avatar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+            border-radius: 50%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .name {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .title {
+            background: linear-gradient(135deg, #00d4ff, #9000ff, #ff0080);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(144, 0, 255, 0.2), rgba(255, 0, 128, 0.2));
+            border-color: rgba(0, 212, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #9000ff, #ff0080);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(144, 0, 255, 0.1), rgba(255, 0, 128, 0.1));
+            border-color: rgba(0, 212, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Card Variations */
+        .profile-card.variant-2 {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .profile-card.variant-2:hover {
+            border-color: rgba(0, 212, 255, 0.4);
+            box-shadow: 
+                0 20px 40px rgba(0, 212, 255, 0.1),
+                inset 0 1px 0 rgba(0, 212, 255, 0.1);
+        }
+
+        .profile-card.variant-3 {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 0, 128, 0.2);
+        }
+
+        .profile-card.variant-3:hover {
+            border-color: rgba(255, 0, 128, 0.4);
+            box-shadow: 
+                0 20px 40px rgba(255, 0, 128, 0.1),
+                inset 0 1px 0 rgba(255, 0, 128, 0.1);
+        }
+
+        .profile-card.variant-3 .title {
+            color: #ff0080;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: rotate(0deg) translateX(0px); }
+            33% { transform: rotate(120deg) translateX(20px); }
+            66% { transform: rotate(240deg) translateX(-20px); }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(200%) rotate(45deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .profile-card {
+                padding: 1.5rem;
+            }
+            
+            .avatar {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .stats {
+                padding: 0.75rem;
+            }
+            
+            .stat-number {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Card 1 - Default -->
+        <div class="profile-card">
+            <div class="avatar">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300d4ff;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%239000ff;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23ff0080;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23grad1)'/%3E%3Ctext x='60' y='70' font-family='Arial, sans-serif' font-size='36' font-weight='bold' text-anchor='middle' fill='white'%3EAS%3C/text%3E%3C/svg%3E" alt="Profile">
+            </div>
+            
+            <h2 class="name">Alex Sterling</h2>
+            <p class="title">Full Stack Developer</p>
+            <p class="description">Passionate developer creating innovative web solutions with modern technologies. Always learning and pushing boundaries.</p>
+            
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">127</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2.4k</span>
+                    <span class="stat-label">Followers</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">89</span>
+                    <span class="stat-label">Following</span>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link">📧</a>
+                <a href="#" class="social-link">💼</a>
+                <a href="#" class="social-link">🐦</a>
+                <a href="#" class="social-link">📷</a>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="#" class="btn btn-primary">Follow</a>
+                <a href="#" class="btn btn-secondary">Message</a>
+            </div>
+        </div>
+
+        <!-- Profile Card 2 - Same consistent styling -->
+        <div class="profile-card">
+            <div class="avatar">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='grad2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300d4ff;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%239000ff;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23ff0080;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23grad2)'/%3E%3Ctext x='60' y='70' font-family='Arial, sans-serif' font-size='36' font-weight='bold' text-anchor='middle' fill='white'%3EMJ%3C/text%3E%3C/svg%3E" alt="Profile">
+            </div>
+            
+            <h2 class="name">Maya Johnson</h2>
+            <p class="title">UX/UI Designer</p>
+            <p class="description">Creative designer crafting beautiful and intuitive user experiences. Bridging the gap between design and technology.</p>
+            
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">85</span>
+                    <span class="stat-label">Designs</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">1.8k</span>
+                    <span class="stat-label">Followers</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">156</span>
+                    <span class="stat-label">Following</span>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link">🎨</a>
+                <a href="#" class="social-link">💼</a>
+                <a href="#" class="social-link">📸</a>
+                <a href="#" class="social-link">🔗</a>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="#" class="btn btn-primary">Follow</a>
+                <a href="#" class="btn btn-secondary">Message</a>
+            </div>
+        </div>
+
+        <!-- Profile Card 3 - Same consistent styling -->
+        <div class="profile-card">
+            <div class="avatar">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='grad3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2300d4ff;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%239000ff;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23ff0080;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23grad3)'/%3E%3Ctext x='60' y='70' font-family='Arial, sans-serif' font-size='36' font-weight='bold' text-anchor='middle' fill='white'%3ERD%3C/text%3E%3C/svg%3E" alt="Profile">
+            </div>
+            
+            <h2 class="name">Ryan Davis</h2>
+            <p class="title">DevOps Engineer</p>
+            <p class="description">Infrastructure specialist building scalable cloud solutions. Automating workflows and optimizing system performance.</p>
+            
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">64</span>
+                    <span class="stat-label">Deployments</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">3.1k</span>
+                    <span class="stat-label">Followers</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">245</span>
+                    <span class="stat-label">Following</span>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link">⚡</a>
+                <a href="#" class="social-link">💼</a>
+                <a href="#" class="social-link">🐙</a>
+                <a href="#" class="social-link">☁️</a>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="#" class="btn btn-primary">Follow</a>
+                <a href="#" class="btn btn-secondary">Message</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

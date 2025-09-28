@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Button Hover Effects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 40px 20px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .button {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-width: 180px;
+            text-align: center;
+        }
+
+        /* Button 1: Neon Glow */
+        .btn-neon {
+            background: transparent;
+            color: #00f5ff;
+            border: 2px solid #00f5ff;
+            box-shadow: 
+                0 0 10px rgba(0, 245, 255, 0.3),
+                inset 0 0 10px rgba(0, 245, 255, 0.1);
+        }
+
+        .btn-neon:hover {
+            color: #000;
+            background: #00f5ff;
+            box-shadow: 
+                0 0 20px rgba(0, 245, 255, 0.8),
+                0 0 30px rgba(0, 245, 255, 0.6),
+                0 0 40px rgba(0, 245, 255, 0.4);
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Button 2: Slide Fill */
+        .btn-slide {
+            background: #1e1e1e;
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e8e);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn-slide:hover::before {
+            left: 0;
+        }
+
+        .btn-slide:hover {
+            color: #fff;
+            border-color: #ff8e8e;
+        }
+
+        /* Button 3: Ripple Effect */
+        .btn-ripple {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-ripple::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-ripple:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-ripple:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Button 4: 3D Flip */
+        .btn-flip {
+            background: #2d3748;
+            color: #4fd1c7;
+            border: 2px solid #4fd1c7;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+
+        .btn-flip:hover {
+            transform: rotateX(360deg);
+            background: linear-gradient(135deg, #4fd1c7, #38b2ac);
+            color: #fff;
+            box-shadow: 0 15px 25px rgba(79, 209, 199, 0.2);
+        }
+
+        /* Button 5: Glitch Effect */
+        .btn-glitch {
+            background: #1a202c;
+            color: #f56565;
+            border: 2px solid #f56565;
+            position: relative;
+        }
+
+        .btn-glitch::before,
+        .btn-glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .btn-glitch::before {
+            color: #00ffff;
+            animation: glitch-1 0.3s infinite;
+        }
+
+        .btn-glitch::after {
+            color: #ff00ff;
+            animation: glitch-2 0.3s infinite;
+        }
+
+        .btn-glitch:hover::before,
+        .btn-glitch:hover::after {
+            opacity: 1;
+        }
+
+        .btn-glitch:hover {
+            color: transparent;
+        }
+
+        @keyframes glitch-1 {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        @keyframes glitch-2 {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(2px, -2px); }
+            40% { transform: translate(2px, 2px); }
+            60% { transform: translate(-2px, -2px); }
+            80% { transform: translate(-2px, 2px); }
+        }
+
+        /* Button 6: Magnetic Effect */
+        .btn-magnetic {
+            background: linear-gradient(45deg, #ff9a56, #ff6b95);
+            color: white;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            position: relative;
+        }
+
+        .btn-magnetic::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff9a56, #ff6b95, #c44569, #f8b500);
+            border-radius: 8px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .btn-magnetic:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 154, 86, 0.3);
+        }
+
+        .btn-magnetic:hover::before {
+            opacity: 1;
+            animation: magnetic 1.5s infinite;
+        }
+
+        @keyframes magnetic {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(1deg); }
+            75% { transform: rotate(-1deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                gap: 20px;
+                padding: 20px 10px;
+            }
+            
+            .button {
+                min-width: 150px;
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .button {
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="button btn-neon">Neon Glow</button>
+    <button class="button btn-slide">Slide Fill</button>
+    <button class="button btn-ripple">Ripple Wave</button>
+    <button class="button btn-flip">3D Flip</button>
+    <button class="button btn-glitch" data-text="Glitch Effect">Glitch Effect</button>
+    <button class="button btn-magnetic">Magnetic Pull</button>
+</body>
+</html>

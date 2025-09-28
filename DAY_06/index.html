@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accordion FAQ - Dark Theme</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #0f172a 0%,
+          #1e293b 50%,
+          #334155 100%
+        );
+        min-height: 100vh;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #e2e8f0;
+        padding: 2rem;
+        line-height: 1.6;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 3rem;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .header h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+      }
+
+      .header p {
+        color: #94a3b8;
+        font-size: 1.2rem;
+        font-weight: 300;
+      }
+
+      .faq-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .accordion-item {
+        background: rgba(30, 41, 59, 0.7);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(148, 163, 184, 0.1);
+        border-radius: 16px;
+        margin-bottom: 1rem;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .accordion-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        border-color: rgba(148, 163, 184, 0.2);
+      }
+
+      .accordion-item.active {
+        border-color: rgba(99, 102, 241, 0.3);
+        box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1);
+      }
+
+      .accordion-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.5rem 2rem;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .accordion-header:hover {
+        background: rgba(99, 102, 241, 0.05);
+      }
+
+      .accordion-header::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .accordion-item.active .accordion-header::before {
+        opacity: 1;
+      }
+
+      .accordion-question {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #f1f5f9;
+        margin: 0;
+        padding-right: 1rem;
+      }
+
+      .accordion-icon {
+        width: 24px;
+        height: 24px;
+        position: relative;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        flex-shrink: 0;
+      }
+
+      .accordion-icon::before,
+      .accordion-icon::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 16px;
+        height: 2px;
+        background: linear-gradient(135deg, #60a5fa, #a78bfa);
+        border-radius: 1px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .accordion-icon::before {
+        transform: translate(-50%, -50%);
+      }
+
+      .accordion-icon::after {
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+
+      .accordion-item.active .accordion-icon {
+        transform: rotate(180deg);
+      }
+
+      .accordion-item.active .accordion-icon::after {
+        opacity: 0;
+      }
+
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        opacity: 0;
+      }
+
+      .accordion-item.active .accordion-content {
+        max-height: 500px;
+        opacity: 1;
+      }
+
+      .accordion-answer {
+        padding: 0 2rem 2rem 2rem;
+        color: #cbd5e1;
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+
+      .accordion-answer p {
+        margin-bottom: 1rem;
+      }
+
+      .accordion-answer p:last-child {
+        margin-bottom: 0;
+      }
+
+      .accordion-answer ul {
+        margin: 1rem 0;
+        padding-left: 1.5rem;
+      }
+
+      .accordion-answer li {
+        margin-bottom: 0.5rem;
+        color: #94a3b8;
+      }
+
+      .accordion-answer strong {
+        color: #f1f5f9;
+        font-weight: 600;
+      }
+
+      .accordion-answer a {
+        color: #60a5fa;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+      }
+
+      .accordion-answer a:hover {
+        color: #93c5fd;
+        text-decoration: underline;
+      }
+
+      .category-header {
+        margin: 3rem 0 2rem 0;
+        text-align: center;
+      }
+
+      .category-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #f1f5f9;
+        margin-bottom: 0.5rem;
+      }
+
+      .category-subtitle {
+        color: #94a3b8;
+        font-size: 0.95rem;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 1rem;
+        }
+
+        .header h1 {
+          font-size: 2.5rem;
+        }
+
+        .accordion-header {
+          padding: 1.25rem 1.5rem;
+        }
+
+        .accordion-answer {
+          padding: 0 1.5rem 1.5rem 1.5rem;
+        }
+
+        .accordion-question {
+          font-size: 1rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header h1 {
+          font-size: 2rem;
+        }
+
+        .accordion-header {
+          padding: 1rem 1.25rem;
+        }
+
+        .accordion-answer {
+          padding: 0 1.25rem 1.25rem 1.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>Frequently Asked Questions</h1>
+      <p>Find answers to common questions about our services and platform</p>
+    </div>
+
+    <div class="faq-container">
+      <div class="category-header">
+        <h2 class="category-title">Getting Started</h2>
+        <p class="category-subtitle">Basic information to help you begin</p>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <h3 class="accordion-question">
+            What is this platform and how does it work?
+          </h3>
+          <div class="accordion-icon"></div>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-answer">
+            <p>
+              Our platform is a comprehensive solution designed to streamline
+              your workflow and enhance productivity. It works by integrating
+              various tools and services into a unified interface.
+            </p>
+            <p><strong>Key features include:</strong></p>
+            <ul>
+              <li>Real-time collaboration tools</li>
+              <li>Advanced analytics and reporting</li>
+              <li>Customizable dashboards</li>
+              <li>Secure data management</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <h3 class="accordion-question">
+            How do I create an account and get started?
+          </h3>
+          <div class="accordion-icon"></div>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-answer">
+            <p>Getting started is simple and takes just a few minutes:</p>
+            <p><strong>Step-by-step process:</strong></p>
+            <ul>
+              <li>Click the "Sign Up" button on our homepage</li>
+              <li>Enter your email address and create a secure password</li>
+              <li>Verify your email through the confirmation link</li>
+              <li>Complete your profile setup</li>
+              <li>Choose your subscription plan</li>
+            </ul>
+            <p>
+              Once registered, you'll have access to our onboarding tutorial
+              that guides you through the platform's main features.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <h3 class="accordion-question">Is there a free trial available?</h3>
+          <div class="accordion-icon"></div>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-answer">
+            <p>
+              Yes! We offer a <strong>14-day free trial</strong> with full
+              access to all premium features. No credit card required to start.
+            </p>
+            <p>During your trial period, you can:</p>
+            <ul>
+              <li>Explore all platform features</li>
+              <li>Import your existing data</li>
+              <li>Collaborate with team members</li>
+              <li>Access customer support</li>
+            </ul>
+            <p>
+              After the trial ends, you can choose to upgrade to a paid plan or
+              continue with our limited free tier.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-header">
+        <h2 class="category-title">Account & Billing</h2>
+        <p class="category-subtitle">
+          Questions about your account and payments
+        </p>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <h3 class="accordion-question">
+            What payment methods do you accept?
+          </h3>
+          <div class="accordion-icon"></div>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-answer">
+            <p>
+              We accept all major payment methods to make billing convenient for
+              you:
+            </p>
+            <ul>
+              <li>
+                <strong>Credit Cards:</strong> Visa, MasterCard, American
+                Express, Discover
+              </li>
+              <li>
+                <strong>Digital Wallets:</strong> PayPal, Apple Pay, Google Pay
+              </li>
+              <li>
+                <strong>Bank Transfers:</strong> ACH transfers for annual plans
+              </li>
+              <li>
+                <strong>Corporate:</strong> Purchase orders and invoicing
+                available
+              </li>
+            </ul>
+            <p>
+              All payments are processed securely through encrypted connections,
+              and we never store your full payment details on our servers.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <h3 class="accordion-question">
+            Can I change or cancel my subscription?
+          </h3>
+          <div class="accordion-icon"></div>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-answer">
+            <p>Absolutely! You have full control over your subscription:</p>
+            <p><strong>Changing Plans:</strong></p>
+            <ul>
+              <li>Upgrade or downgrade anytime from your account settings</li>
+              <li>Changes take effect immediately</li>
+              <li>Prorated billing adjustments are automatic</li>
+            </ul>
+            <p><strong>Cancellation:</strong></p>
+            <ul>
+              <li>Cancel anytime with no cancellation fees</li>
+              <li>Access continues until the end of your billing period</li>
+              <li>Data export available for 90 days after cancellation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="category-header">
+        <h2 class="category-title">Technical Support</h2>
+        <p class="category-subtitle">
+          Help with technical issues and troubleshooting
+        </p>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <h3 class="accordion-question">How can I get technical support?</h3>
+          <div class="accordion-icon"></div>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-answer">
+            <p>
+              We offer multiple support channels to help you quickly resolve any
+              issues:
+            </p>
+            <ul>
+              <li>
+                <strong>24/7 Live Chat:</strong> Instant help through our in-app
+                chat widget
+              </li>
+              <li>
+                <strong>Email Support:</strong> Detailed assistance at
+                <a href="mailto:support@example.com">support@example.com</a>
+              </li>
+              <li>
+                <strong>Knowledge Base:</strong> Comprehensive articles and
+                tutorials
+              </li>
+              <li>
+                <strong>Video Tutorials:</strong> Step-by-step visual guides
+              </li>
+              <li>
+                <strong>Community Forum:</strong> Connect with other users and
+                experts
+              </li>
+            </ul>
+            <p>
+              Premium subscribers also get priority support with faster response
+              times and dedicated account managers for enterprise plans.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <h3 class="accordion-question">
+            What browsers and devices are supported?
+          </h3>
+          <div class="accordion-icon"></div>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-answer">
+            <p>
+              Our platform is designed to work seamlessly across all modern
+              devices and browsers:
+            </p>
+            <p><strong>Supported Browsers:</strong></p>
+            <ul>
+              <li>Chrome (recommended) - version 80+</li>
+              <li>Firefox - version 75+</li>
+              <li>Safari - version 13+</li>
+              <li>Edge - version 80+</li>
+            </ul>
+            <p><strong>Mobile Apps:</strong></p>
+            <ul>
+              <li>iOS app (iPhone and iPad) - iOS 13+</li>
+              <li>Android app - Android 8.0+</li>
+            </ul>
+            <p>
+              The platform is fully responsive and works great on tablets,
+              laptops, and desktop computers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const accordionItems = document.querySelectorAll('.accordion-item');
+
+        accordionItems.forEach((item) => {
+          const header = item.querySelector('.accordion-header');
+
+          header.addEventListener('click', () => {
+            const isActive = item.classList.contains('active');
+
+            // Close all accordion items
+            accordionItems.forEach((otherItem) => {
+              otherItem.classList.remove('active');
+            });
+
+            // If the clicked item wasn't active, open it
+            if (!isActive) {
+              item.classList.add('active');
+            }
+          });
+        });
+
+        // Keyboard navigation
+        accordionItems.forEach((item) => {
+          const header = item.querySelector('.accordion-header');
+
+          header.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              header.click();
+            }
+          });
+
+          // Make headers focusable
+          header.setAttribute('tabindex', '0');
+        });
+      });
+    </script>
+  </body>
+</html>
